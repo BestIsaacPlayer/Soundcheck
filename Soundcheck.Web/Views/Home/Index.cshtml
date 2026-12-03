@@ -1,8 +1,34 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+@{
+    ViewData["Title"] = "Soundcheck";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="text-center py-5">
+    <h1 class="display-4">Soundcheck</h1>
+    <p class="lead">Book a one-on-one consultation with an expert before you buy your next piece of music gear.</p>
+    <p>
+        <a asp-controller="Consultants" asp-action="Index" class="btn btn-primary btn-lg">Browse consultants</a>
+        <a asp-controller="Recommendations" asp-action="Index" class="btn btn-outline-primary btn-lg">Get a recommendation</a>
+    </p>
+    @if (User.Identity?.IsAuthenticated != true)
+    {
+        <p class="text-muted">
+            New here? <a asp-area="Identity" asp-page="/Account/Register">Create an account</a>
+            or <a asp-area="Identity" asp-page="/Account/Login">log in</a> to book a consultation.
+        </p>
+    }
+</div>
+
+<div class="row text-center g-4">
+    <div class="col-md-4">
+        <h4>1. Choose an expert</h4>
+        <p>Filter consultants by guitars, keyboards, studio gear or DJ equipment, or let us rank them for you.</p>
+    </div>
+    <div class="col-md-4">
+        <h4>2. Pick a time</h4>
+        <p>Every consultant publishes free slots. Book one that suits you and cancel any time before the call.</p>
+    </div>
+    <div class="col-md-4">
+        <h4>3. Talk and review</h4>
+        <p>Get honest advice, then rate the consultation to help others choose.</p>
+    </div>
 </div>

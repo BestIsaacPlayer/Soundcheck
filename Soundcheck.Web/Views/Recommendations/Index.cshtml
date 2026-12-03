@@ -1,0 +1,75 @@
+@model Soundcheck.Web.ViewModels.RecommendationSearchViewModel
+
+@{
+    ViewData["Title"] = "Consultant recommendations";
+}
+
+<h1>Find the best consultant for you</h1>
+
+<p>
+    Choose the equipment you need help with and, optionally, your maximum hourly budget.
+    Consultants are ranked by rating, experience in that category and how soon they are available.
+</p>
+
+<form asp-action="Index" method="get" class="row g-2 mb-4">
+    <div class="col-md-5">
+        <select name="categoryId" class="form-select" required>
+            <option value="">Select a category</option>
+            @foreach (var category in Model.Categories)
+            {
+                <option value="@category.Id" selected="@(Model.SelectedCategoryId == category.Id)">@category.Name</option>
+            }
+        </select>
+    </div>
+    <div class="col-md-4">
+        <input name="maximumHourlyRate" type="number" min="0" step="1" value="@Model.MaximumHourlyRate" class="form-control" placeholder="Maximum hourly rate (PLN)" />
+    </div>
+    <div class="col-md-3">
+        <button type="submit" class="btn btn-primary">Recommend</button>
+    </div>
+</form>
+
+<div asp-validation-summary="All" class="text-danger"></div>
+
+@if (Model.Recommendations != null)
+{
+    if (!Model.Recommendations.Any())
+    {
+        <p>No consultants with free slots match your criteria. Try another category or a higher budget.</p>
+    }
+    else
+    {
+        <div class="row row-cols-1 g-3">
+            @for (var index = 0; index < Model.Recommendations.Count; index++)
+            {
+                var recommendation = Model.Recommendations[index];
+
+                <div class="col">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">#@(index + 1) @recommendation.ConsultantName</h5>
+                            <p class="card-text">@recommendation.Bio</p>
+                            <ul class="list-unstyled mb-3">
+                                <li>
+                                    @if (recommendation.AverageRating.HasValue)
+                                    {
+                                        <span>Rating: @recommendation.AverageRating.Value.ToString("0.00") / 5</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted">No reviews yet</span>
+                                    }
+                                </li>
+                                <li>@recommendation.YearsOfExperience years of experience in this category</li>
+                                <li>Next free slot: @recommendation.NextAvailableSlotStart.ToString("yyyy-MM-dd HH:mm")</li>
+                                <li>@recommendation.HourlyRate.ToString("0.00") PLN / hour</li>
+                                <li>Match score: @recommendation.Score.ToString("0.0")</li>
+                            </ul>
+                            <a asp-controller="Consultants" asp-action="Details" asp-route-id="@recommendation.ConsultantProfileId" class="btn btn-outline-primary">View profile and book</a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+}

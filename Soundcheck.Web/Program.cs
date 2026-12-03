@@ -20,6 +20,8 @@ builder.Services.AddScoped<IBookingService, BookingService>();
 
 builder.Services.AddScoped<IConsultantRatingService, ConsultantRatingService>();
 
+builder.Services.AddScoped<IConsultantRecommendationService, ConsultantRecommendationService>();
+
 var app = builder.Build();
 
 if (app.Environment.IsDevelopment())

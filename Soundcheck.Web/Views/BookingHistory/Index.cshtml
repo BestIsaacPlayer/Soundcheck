@@ -1,0 +1,51 @@
+@using Soundcheck.Web.Models
+@model Booking
+
+@{
+    ViewData["Title"] = "Booking history";
+}
+
+<h1>Booking history</h1>
+
+<dl class="row">
+    <dt class="col-sm-3">Client</dt>
+    <dd class="col-sm-9">@Model.Client.FullName</dd>
+    <dt class="col-sm-3">Consultant</dt>
+    <dd class="col-sm-9">@Model.AvailabilitySlot.ConsultantProfile.User.FullName</dd>
+    <dt class="col-sm-3">Category</dt>
+    <dd class="col-sm-9">@Model.EquipmentCategory.Name</dd>
+    <dt class="col-sm-3">Topic</dt>
+    <dd class="col-sm-9">@Model.Topic</dd>
+    <dt class="col-sm-3">Consultation time</dt>
+    <dd class="col-sm-9">@Model.AvailabilitySlot.StartTime.ToString("yyyy-MM-dd HH:mm") - @Model.AvailabilitySlot.EndTime.ToString("HH:mm")</dd>
+    <dt class="col-sm-3">Price</dt>
+    <dd class="col-sm-9">@Model.Price.ToString("0.00") PLN</dd>
+    <dt class="col-sm-3">Current status</dt>
+    <dd class="col-sm-9">@Model.Status</dd>
+</dl>
+
+<h3>Status changes</h3>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>When</th>
+            <th>Change</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>@Model.CreatedAt.ToLocalTime().ToString("yyyy-MM-dd HH:mm:ss")</td>
+            <td>Booking created (Pending)</td>
+        </tr>
+        @foreach (var historyEntry in Model.StatusHistory.OrderBy(entry => entry.ChangedAt))
+        {
+            <tr>
+                <td>@historyEntry.ChangedAt.ToLocalTime().ToString("yyyy-MM-dd HH:mm:ss")</td>
+                <td>@historyEntry.OldStatus &rarr; @historyEntry.NewStatus</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a href="javascript:history.back()" class="btn btn-secondary">Back</a>

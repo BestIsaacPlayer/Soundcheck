@@ -48,18 +48,21 @@ else
                     <td>@booking.Price.ToString("0.00") PLN</td>
                     <td>@booking.Status</td>
                     <td>
-                        @if (booking.Status == BookingStatus.Pending)
-                        {
-                            <form asp-action="Confirm" asp-route-id="@booking.Id" method="post">
-                                <button type="submit" class="btn btn-sm btn-outline-primary">Confirm</button>
-                            </form>
-                        }
-                        else if (booking.Status == BookingStatus.Confirmed)
-                        {
-                            <form asp-action="Complete" asp-route-id="@booking.Id" method="post">
-                                <button type="submit" class="btn btn-sm btn-outline-success">Mark as completed</button>
-                            </form>
-                        }
+                        <div class="d-flex gap-2">
+                            <a asp-controller="BookingHistory" asp-action="Index" asp-route-id="@booking.Id" class="btn btn-sm btn-outline-secondary">History</a>
+                            @if (booking.Status == BookingStatus.Pending)
+                            {
+                                <form asp-action="Confirm" asp-route-id="@booking.Id" method="post">
+                                    <button type="submit" class="btn btn-sm btn-outline-primary">Confirm</button>
+                                </form>
+                            }
+                            else if (booking.Status == BookingStatus.Confirmed)
+                            {
+                                <form asp-action="Complete" asp-route-id="@booking.Id" method="post">
+                                    <button type="submit" class="btn btn-sm btn-outline-success">Mark as completed</button>
+                                </form>
+                            }
+                        </div>
                     </td>
                 </tr>
             }
